@@ -17,6 +17,12 @@
 - 重新生成：调整输出尺寸/画质会保留当前裁剪；重新打开裁剪会回到上次选择的区域。
 - 原有图片流程保留：GIF / APNG / 动态 WebP 仍可正常作为动图输入。
 
+## 下载
+
+本分支的 1.3.0 签名 APK 位于 [dist/Android/NetEaseAvatar-Android-1.3.0-release.apk](../dist/Android/NetEaseAvatar-Android-1.3.0-release.apk)。
+
+Windows 桌面工具见 [desktop/README.md](../desktop/README.md)。
+
 ## 环境
 
 - Android 7.0（API 24）及以上

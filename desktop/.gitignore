@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+libs/
+build/
+dist/
+*.spec
+selftest.json
+smoke.json

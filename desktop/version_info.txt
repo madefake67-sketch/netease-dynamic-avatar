@@ -1,0 +1,28 @@
+# UTF-8
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable('080404b0', [
+        StringStruct('CompanyName', 'NetEaseDynamicAvatar'),
+        StringStruct('FileDescription', '网易云音乐动态头像工具'),
+        StringStruct('FileVersion', '1.0.0'),
+        StringStruct('InternalName', 'NetEaseDynamicAvatar'),
+        StringStruct('LegalCopyright', '仅供个人使用；方法来源 github.com/yuan-dev39/netease-dynamic-avatar'),
+        StringStruct('OriginalFilename', 'NetEaseDynamicAvatar.exe'),
+        StringStruct('ProductName', '网易云音乐动态头像工具'),
+        StringStruct('ProductVersion', '1.0.0')
+      ])
+    ]),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

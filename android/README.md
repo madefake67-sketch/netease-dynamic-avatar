@@ -11,17 +11,17 @@
 ## 功能
 
 - 图片输入：GIF、APNG、动态 WebP，自动抽出画面并编码为动画 WebP。
-- 视频输入：选择 1–5 秒片段，生成 320×320、10 帧/秒、1:1 的 GIF；可保存到相册。
+- 视频输入：选择 1–5 秒片段后，可先选择 1:1 裁剪区域，再生成 320×320、10 帧/秒、1:1 的 GIF；可保存到相册。
 - 设为头像：把同一段内容转为动态 WebP（180/240/300 可选，默认 240，最多 27 帧），走现有 upload 流程。
-- 手动裁剪：图片和视频都支持 1:1 裁剪区域，可拖动位置、双指缩放，或使用“缩小/重置/放大”按钮。
+- 手动裁剪：图片和视频都支持 1:1 裁剪区域，可拖动位置、双指缩放，或使用“缩小/重置/放大”按钮；视频在转换前先选裁剪区域，生成后仍可再次调整。
 - 重新生成：调整输出尺寸/画质会保留当前裁剪；重新打开裁剪会回到上次选择的区域。
 - 原有图片流程保留：GIF / APNG / 动态 WebP 仍可正常作为动图输入。
 
 ## 下载
 
-GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)。
+本分支最新 1.4.0 签名 APK [dist/Android/NetEaseAvatar-Android-1.4.0-release.apk](../dist/Android/NetEaseAvatar-Android-1.4.0-release.apk)（视频先裁剪再转换）。
 
-本分支的 1.3.0 签名 APK 位于 [dist/Android/NetEaseAvatar-Android-1.3.0-release.apk](../dist/Android/NetEaseAvatar-Android-1.3.0-release.apk)。
+已有 GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)；1.4.0 尚未单独发布 Release。
 
 Windows 桌面工具见 [desktop/README.md](../desktop/README.md)。
 

@@ -79,7 +79,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class MainActivity extends Activity {
     private static final String TAG = "NetEaseAvatar";
-    private static final String APP_VERSION = "1.3.0";
+    private static final String APP_VERSION = "1.4.0";
     private static final String HOME = "https://music.163.com/";
     private static final String UI_URL = "file:///android_asset/ui.html";
     private static final String RISK_KEY = "bd5d2f973ef74cd2a61325a412ae54d9";
@@ -878,7 +878,7 @@ public class MainActivity extends Activity {
 
         TextView infoText = new TextView(this);
         infoText.setText(String.format(Locale.US,
-                "视频时长 %.1f 秒；可自选 1–5 秒片段。GIF 和头像会裁成 1:1，生成后可调整裁剪。",
+                "视频时长 %.1f 秒；可自选 1–5 秒片段。下一步选择 1:1 裁剪区域，确认后再生成 GIF 和头像。",
                 info.durationMs / 1000.0));
         infoText.setTextSize(13);
         infoText.setTextColor(Color.DKGRAY);
@@ -914,7 +914,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView hint = new TextView(this);
-        hint.setText("GIF 为 320×320、10 帧/秒；头像最多 27 帧。生成后可调整裁剪。");
+        hint.setText("GIF 为 320×320、10 帧/秒；头像最多 27 帧。生成后仍可再次调整裁剪。");
         hint.setTextSize(12);
         hint.setTextColor(Color.GRAY);
         hint.setPadding(0, dp(10), 0, 0);
@@ -925,7 +925,7 @@ public class MainActivity extends Activity {
                 .setTitle("选择视频片段（1–5 秒）")
                 .setView(box)
                 .setNegativeButton("取消", (d, w) -> cancelPendingVideo())
-                .setPositiveButton("生成 GIF", null)
+                .setPositiveButton("下一步：裁剪", null)
                 .create();
         dialog.setOnCancelListener(d -> cancelPendingVideo());
 
@@ -993,7 +993,6 @@ public class MainActivity extends Activity {
             int quality;
             synchronized (stateLock) {
                 callbackId = pendingVideoCallback;
-                pendingVideoCallback = null;
                 size = pendingVideoSize;
                 quality = pendingVideoQuality;
             }
@@ -1006,9 +1005,63 @@ public class MainActivity extends Activity {
             }
             dialog.dismiss();
             Toast.makeText(MainActivity.this,
-                    "正在生成 GIF 和头像预览…", Toast.LENGTH_SHORT).show();
-            log("开始处理短视频片段: " + startMs + "-" + endMs + "ms");
-            convertVideoAndResolve(uri, startMs, endMs, size, quality, callbackId);
+                    "正在准备裁剪预览…", Toast.LENGTH_SHORT).show();
+            log("已选择短视频片段: " + startMs + "-" + endMs + "ms，下一步选择裁剪");
+            prepareVideoCrop(uri, startMs, endMs, size, quality, callbackId);
+        });
+    }
+
+    private void prepareVideoCrop(Uri uri, int startMs, int endMs,
+                                  int size, int quality, String callbackId) {
+        convertExecutor.execute(() -> {
+            Bitmap preview = null;
+            try {
+                VideoConverter.Info info = VideoConverter.readInfo(this, uri);
+                preview = VideoConverter.previewFrame(this, uri, info, startMs, 1024);
+                if (preview == null) throw new IOException("无法读取裁剪预览");
+                final Bitmap cropPreview = preview;
+                mainHandler.post(() -> {
+                    if (isFinishing()) {
+                        if (!cropPreview.isRecycled()) cropPreview.recycle();
+                        synchronized (stateLock) {
+                            converting = false;
+                            if (callbackId.equals(pendingVideoCallback)) {
+                                pendingVideoCallback = null;
+                            }
+                        }
+                        resolveCallback(callbackId, errorJson("界面已关闭"));
+                        return;
+                    }
+                    showCropDialog(cropPreview, CropSpec.CENTER, "选择裁剪区域（1:1）",
+                            crop -> {
+                                synchronized (stateLock) {
+                                    if (!callbackId.equals(pendingVideoCallback)) return;
+                                    pendingVideoCallback = null;
+                                }
+                                Toast.makeText(MainActivity.this,
+                                        "正在生成 GIF 和头像预览…", Toast.LENGTH_SHORT).show();
+                                convertVideoAndResolve(uri, startMs, endMs, size, quality,
+                                        callbackId, crop);
+                            },
+                            () -> {
+                                synchronized (stateLock) {
+                                    if (!callbackId.equals(pendingVideoCallback)) return;
+                                }
+                                cancelPendingVideo();
+                            });
+                });
+            } catch (Throwable t) {
+                if (preview != null && !preview.isRecycled()) preview.recycle();
+                String message = friendlyError(t);
+                synchronized (stateLock) {
+                    converting = false;
+                    if (callbackId.equals(pendingVideoCallback)) {
+                        pendingVideoCallback = null;
+                    }
+                }
+                resolveCallback(callbackId, errorJson("读取裁剪预览失败：" + message));
+                log("读取裁剪预览失败: " + message);
+            }
         });
     }
 
@@ -1255,6 +1308,12 @@ public class MainActivity extends Activity {
     private void showCropDialog(final Bitmap preview, CropSpec initialCrop,
                                 final CropResultCallback onCrop,
                                 final Runnable onCancel) {
+        showCropDialog(preview, initialCrop, "调整裁剪（1:1）", onCrop, onCancel);
+    }
+
+    private void showCropDialog(final Bitmap preview, CropSpec initialCrop, String title,
+                                final CropResultCallback onCrop,
+                                final Runnable onCancel) {
         if (isFinishing()) {
             if (preview != null && !preview.isRecycled()) preview.recycle();
             if (onCancel != null) onCancel.run();
@@ -1271,7 +1330,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(300)));
 
         TextView hint = new TextView(this);
-        hint.setText("拖动图片选择裁剪位置，双指缩放；也可用下方按钮缩放。裁剪框固定为 1:1。");
+        hint.setText("拖动画面选择裁剪位置，双指缩放；也可用下方按钮缩放。裁剪框固定为 1:1。");
         hint.setTextSize(12);
         hint.setTextColor(Color.DKGRAY);
         hint.setPadding(0, dp(10), 0, 0);
@@ -1300,7 +1359,7 @@ public class MainActivity extends Activity {
         zoomIn.setOnClickListener(v -> cropView.zoomBy(1.25f));
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("调整裁剪（1:1）")
+                .setTitle(title)
                 .setView(box)
                 .setNegativeButton("取消", (d, w) -> {
                     if (onCancel != null) onCancel.run();

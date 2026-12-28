@@ -312,7 +312,7 @@
         <div class="step">1</div>
         <div>
           <h2>选择动图 / 短视频</h2>
-          <p>图片：GIF / APNG / 动态 WebP · 视频：1–5 秒转 GIF · 可调整 1:1 裁剪</p>
+          <p>图片：GIF / APNG / 动态 WebP · 视频：选 1–5 秒片段并可先裁剪再转 GIF</p>
         </div>
       </div>
 
@@ -324,7 +324,7 @@
           </svg>
         </div>
         <div class="dz-title">点击选择一张动图</div>
-        <div class="dz-sub">默认从相册选择；其他文件格式可用下方“从文件选择”。默认居中裁成正方形，生成后可点“调整裁剪”自由拖动或缩放。</div>
+        <div class="dz-sub">默认从相册选择；其他文件格式可用下方“从文件选择”。图片默认居中裁成正方形；视频选好片段后可先选择 1:1 裁剪区域。生成后仍可用“调整裁剪”修改。</div>
         <button class="btn secondary" id="btn-pick" type="button">从相册选择</button>
         <button class="link-btn" id="btn-browse" type="button" style="margin-top:10px;">从文件选择其他格式</button>
       </div>
@@ -368,7 +368,7 @@
 
       <div class="video-tool">
         <button class="btn secondary wide" id="btn-video" type="button">选择短视频转 GIF（1–5 秒）</button>
-        <div class="video-hint">GIF 为 320×320、10 帧/秒；可保存到相册，也可设为头像（最多 27 帧动态 WebP）。生成后可点“调整裁剪”重新选择 1:1 区域。</div>
+        <div class="video-hint">GIF 为 320×320、10 帧/秒；可保存到相册，也可设为头像（最多 27 帧动态 WebP）。选好片段后可先调整 1:1 裁剪区域再生成，生成后仍可再次裁剪。</div>
       </div>
     </section>
 
@@ -634,7 +634,7 @@
     const note = $('file-note');
     let noteText = '';
     if (file.source_format === '视频') {
-      noteText = '已生成 320×320、10 帧/秒的 GIF，可保存到相册；也可以设为头像（当前输出 '
+      noteText = '已按裁剪区域生成 320×320、10 帧/秒的 GIF，可保存到相册；也可以设为头像（当前输出 '
         + file.target_size + 'px、最多 27 帧动画 WebP）。可用“调整裁剪”重新选择区域。';
     } else if (file.adjusted) {
       noteText = '为满足 5 MB 限制，已自动调整输出参数（当前 ' + file.target_size + 'px / 画质 ' + file.quality + '）。';

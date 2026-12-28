@@ -1,12 +1,25 @@
 # netease-dynamic-avatar
 
 [![ClawHub](https://img.shields.io/badge/ClawHub-install-8a2be2)](https://clawhub.ai/yuan-dev39/skills/netease-dynamic-avatar)
-[![Release](https://img.shields.io/github/v/release/yuan-dev39/netease-dynamic-avatar?color=c20c0c)](https://github.com/yuan-dev39/netease-dynamic-avatar/releases)
+[![Release](https://img.shields.io/github/v/release/madefake67-sketch/netease-dynamic-avatar?color=c20c0c)](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> 给**自己的**网易云音乐账号设置**动态头像**（GIF / 动画 WebP）。一个可直接装进 DSH / Claude / 其他 harness 的 agent skill。
+> 给**自己的**网易云音乐账号设置**动态头像**（GIF / 动画 WebP）。本仓库提供 Android 客户端、Windows 桌面工具，以及原始 agent skill。
 
-> **本分支新增 Android 客户端和 Windows 桌面工具**：`android/` 下提供 Android App，支持 GIF / APNG / 动态 WebP、短视频先裁剪再转 GIF、手动 1:1 裁剪，可保存 GIF 或设为动态头像；`desktop/` 下提供 Windows 桌面工具。GitHub Releases 下载：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)；分支内构建产物见 [dist/README.md](dist/README.md)（Android 最新 1.4.0），源码见 [android/README.md](android/README.md) 和 [desktop/README.md](desktop/README.md)。仓库不包含任何签名密钥或签名密码。
+## Android / Windows 客户端
+
+本仓库在原始方法之上新增两个可直接使用的客户端。它们沿用 [yuan-dev39/netease-dynamic-avatar](https://github.com/yuan-dev39/netease-dynamic-avatar) 的上传方式，不是网易云音乐官方应用，只用于操作自己的账号。
+
+| 平台 | 最新构建 | 下载 | 功能 |
+| --- | --- | --- | --- |
+| Android | 1.4.0 | [NetEaseAvatar-Android-1.4.0-release.apk](dist/Android/NetEaseAvatar-Android-1.4.0-release.apk) | GIF / APNG / 动态 WebP；短视频先选片段和 1:1 裁剪区域，再转 GIF；可保存 GIF 或设为动态头像 |
+| Windows | 1.0.0 | [网易云动态头像工具.exe](dist/Windows/网易云动态头像工具.exe) | GIF / APNG / 动态 WebP；扫码登录；自动 1:1 裁剪并设为动态头像 |
+
+- 详细说明：[Android](android/README.md) · [Windows 桌面工具](desktop/README.md) · [全部构建产物与校验值](dist/README.md)
+- 已有 GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。Android 1.4.0 的源码和 APK 已加入 `main`，尚未单独发布 1.4.0 Release。
+- 仓库不包含 Android 签名密钥或密码；APK 使用自签名证书，Windows exe 未签名。
+
+---
 
 **核心结论**：`GIF → WebP → 改名 .jpg` 这套老办法之所以失效，不是因为网易云不支持 WebP，而是网页版「更换头像」上传完**必定**调一次 `/upload/img/op` 做服务端裁切，这个接口会把动图重编码成静态 JPEG，动画帧全部丢掉。
 
@@ -194,6 +207,9 @@ netease-dynamic-avatar/
 ├── README.md
 ├── install.sh / install.ps1        # 一键安装
 ├── LICENSE
+├── android/                        # Android 客户端源码、Gradle 工程和截图
+├── desktop/                        # Windows 桌面工具源码
+├── dist/                           # 构建好的 APK / EXE、校验值与下载说明
 ├── .github/workflows/
 │   └── clawhub-publish.yml         # 打 tag 自动发 ClawHub
 ├── references/

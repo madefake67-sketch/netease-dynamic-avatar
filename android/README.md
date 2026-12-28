@@ -19,6 +19,8 @@
 
 ## 下载
 
+GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)。
+
 本分支的 1.3.0 签名 APK 位于 [dist/Android/NetEaseAvatar-Android-1.3.0-release.apk](../dist/Android/NetEaseAvatar-Android-1.3.0-release.apk)。
 
 Windows 桌面工具见 [desktop/README.md](../desktop/README.md)。

@@ -1,5 +1,7 @@
 # 已构建版本
 
+GitHub Releases：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。
+
 本分支同时包含 Android 客户端和 Windows 桌面工具；这里放的是可以直接使用的构建产物。它们都不是网易云音乐官方应用，只用于操作自己的账号。
 
 ## Android

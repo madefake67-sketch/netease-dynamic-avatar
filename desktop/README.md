@@ -2,7 +2,7 @@
 
 一个 Windows 桌面小工具：选择 GIF / 动画 WebP / APNG，扫码登录网易云音乐，一键把头像换成保持动画的动态头像。
 
-已构建的 Windows 版本见 [dist/Windows/网易云动态头像工具.exe](../dist/Windows/网易云动态头像工具.exe)。
+已构建的 Windows 版本见 [dist/Windows/网易云动态头像工具.exe](../dist/Windows/网易云动态头像工具.exe)。GitHub Release：[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。
 
 - **不需要安装 Python**（发布版是单个 exe）
 - 登录使用网易云音乐官方网页登录接口，二维码在本机生成

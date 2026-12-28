@@ -21,7 +21,7 @@
 
 `main` 中最新 1.4.0 签名 APK：[dist/Android/NetEaseAvatar-Android-1.4.0-release.apk](../dist/Android/NetEaseAvatar-Android-1.4.0-release.apk)（视频先裁剪再转换）。
 
-已有 GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)；1.4.0 尚未单独发布 Release。
+GitHub Releases：[Android 1.4.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.4.0)、[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)。
 
 Windows 桌面工具见 [desktop/README.md](../desktop/README.md)。
 

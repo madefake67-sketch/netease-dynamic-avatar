@@ -16,7 +16,7 @@
 | Windows | 1.0.0 | [网易云动态头像工具.exe](dist/Windows/网易云动态头像工具.exe) | GIF / APNG / 动态 WebP；扫码登录；自动 1:1 裁剪并设为动态头像 |
 
 - 详细说明：[Android](android/README.md) · [Windows 桌面工具](desktop/README.md) · [全部构建产物与校验值](dist/README.md)
-- 已有 GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。Android 1.4.0 的源码和 APK 已加入 `main`，尚未单独发布 1.4.0 Release。
+- GitHub Releases：[Android 1.4.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.4.0)、[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。
 - 仓库不包含 Android 签名密钥或密码；APK 使用自签名证书，Windows exe 未签名。
 - 版权与第三方声明：[NOTICE](NOTICE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSES/](LICENSES/)
 

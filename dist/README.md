@@ -1,13 +1,14 @@
 # 已构建版本
 
-GitHub Releases：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。
+GitHub Releases：[Android 1.4.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.4.0)、[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。
 
 本仓库同时包含 Android 客户端和 Windows 桌面工具；这里放的是可以直接使用的构建产物。它们都不是网易云音乐官方应用，只用于操作自己的账号。
 
 ## Android
 
-### 1.4.0（main 最新，尚未单独发布 GitHub Release）
+### 1.4.0（已发布 GitHub Release）
 
+- GitHub Release：[android-v1.4.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.4.0)
 - 文件：[NetEaseAvatar-Android-1.4.0-release.apk](Android/NetEaseAvatar-Android-1.4.0-release.apk)
 - 版本：1.4.0（versionCode 10）
 - 系统：Android 7.0 及以上
@@ -21,7 +22,7 @@ SHA-256：
 92EE116AB52C71E94A4FEADD0DB5D1A6FD4E6DC29B4E441AB3268095E4A48FF1
 ```
 
-### 1.3.0（已有 GitHub Release）
+### 1.3.0（历史 Release）
 
 - 文件：[NetEaseAvatar-Android-1.3.0-release.apk](Android/NetEaseAvatar-Android-1.3.0-release.apk)
 - GitHub Release：[android-v1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)

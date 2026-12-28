@@ -6,6 +6,8 @@
 
 > 给**自己的**网易云音乐账号设置**动态头像**（GIF / 动画 WebP）。一个可直接装进 DSH / Claude / 其他 harness 的 agent skill。
 
+> **本分支新增 Android 客户端**：`android/` 下提供 Android App，支持 GIF / APNG / 动态 WebP、短视频转 GIF、手动 1:1 裁剪，可保存 GIF 或设为动态头像。详见 [android/README.md](android/README.md)。Android 源码和截图不包含任何签名密钥或签名密码。
+
 **核心结论**：`GIF → WebP → 改名 .jpg` 这套老办法之所以失效，不是因为网易云不支持 WebP，而是网页版「更换头像」上传完**必定**调一次 `/upload/img/op` 做服务端裁切，这个接口会把动图重编码成静态 JPEG，动画帧全部丢掉。
 
 **破解点**：跳过 `/upload/img/op`，把动画 WebP 原始字节直传 NOS，然后用**原始 docId** 调 `/api/user/avatar/upload/v1`。实测 27 帧全部保留。

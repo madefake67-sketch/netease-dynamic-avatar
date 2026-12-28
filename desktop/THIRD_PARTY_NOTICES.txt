@@ -1,0 +1,76 @@
+Windows desktop tool - third-party notices
+=========================================
+
+The Windows executable is built with Python 3.12 and PyInstaller. It includes
+Python packages required by desktop/requirements.txt and pywebview's Windows
+WebView2 support. This file lists the components and points to the full license
+texts in ../LICENSES/desktop/.
+
+Runtime components
+------------------
+- Python 3.12 (PSF-2.0) - LICENSE/PSF:
+  ../LICENSES/desktop/Python-LICENSE.txt
+- PyInstaller 6.22.3 bootloader (GPL-2.0-or-later with the PyInstaller
+  bootloader exception):
+  ../LICENSES/desktop/pyinstaller-COPYING.txt
+- pywebview 6.2.1 (BSD-3-Clause):
+  ../LICENSES/desktop/pywebview-LICENSE.txt
+- pythonnet 3.2.1 (MIT):
+  ../LICENSES/desktop/pythonnet-LICENSE.txt
+- clr_loader 0.3.1 (MIT):
+  ../LICENSES/desktop/clr_loader-LICENSE.txt
+- cffi 2.1.1 (MIT-0 / MIT No Attribution):
+  ../LICENSES/desktop/cffi-LICENSE.txt
+- pycparser 3.12 (BSD-3-Clause):
+  ../LICENSES/desktop/pycparser-LICENSE.txt
+- bottle 0.13.5 (MIT):
+  ../LICENSES/desktop/bottle-LICENSE.txt
+- proxy_tools 0.1.0 (BSD-3-Clause):
+  ../LICENSES/desktop/proxy_tools-LICENSE.txt
+- typing_extensions 4.16.0 (PSF-2.0):
+  ../LICENSES/desktop/typing_extensions-LICENSE.txt
+- colorama 0.4.6 (BSD-3-Clause):
+  ../LICENSES/desktop/colorama-LICENSE.txt
+- Pillow 13.0.0 (MIT-CMU; its license file also lists bundled third-party
+  components):
+  ../LICENSES/desktop/Pillow-LICENSE.txt
+- qrcode 8.3.1 (BSD-3-Clause):
+  ../LICENSES/desktop/qrcode-LICENSE.txt
+- Microsoft.Web.WebView2 1.0.3856.49 (Microsoft WebView2 SDK license):
+  ../LICENSES/desktop/Microsoft-WebView2-LICENSE.txt
+  ../LICENSES/desktop/Microsoft-WebView2-NOTICE.txt
+  The WebView2 Runtime itself is a system component installed separately by
+  Microsoft and is not bundled in this executable.
+
+Build-time / packaging dependencies
+-----------------------------------
+The following packages were present in the build environment used to prepare
+this audit. They are included here for license transparency; not every file is
+necessarily embedded in the final executable.
+
+- altgraph 0.17.5 (MIT):
+  ../LICENSES/desktop/altgraph-LICENSE.txt
+- packaging 26.4 (Apache-2.0 OR BSD-2-Clause):
+  ../LICENSES/desktop/packaging-NOTICE.txt
+  ../LICENSES/desktop/packaging-LICENSE-Apache-2.0.txt
+  ../LICENSES/desktop/packaging-LICENSE-BSD.txt
+- pefile 2024.8.26 (MIT):
+  ../LICENSES/desktop/pefile-LICENSE.txt
+- pywin32-ctypes 0.2.3 (BSD-3-Clause):
+  ../LICENSES/desktop/pywin32-ctypes-LICENSE.txt
+- pyinstaller-hooks-contrib 2026.11 (GPL-2.0-or-later for standard hooks;
+  Apache-2.0 for runtime hooks):
+  ../LICENSES/desktop/pyinstaller-hooks-contrib-LICENSE.txt
+- setuptools 84.2.1 (MIT):
+  ../LICENSES/desktop/setuptools-LICENSE.txt
+
+Additional notes
+----------------
+- Source and issue trackers for the packages are available from PyPI and their
+  project pages. The versions above reflect the environment used to collect
+  these notices. Re-check this list if the build requirements are updated.
+- The original project's MIT license and the independent-fork disclaimer are in
+  ../LICENSE and ../NOTICE.
+- When distributing the executable, include ../NOTICE, this file, and the
+  relevant files in ../LICENSES/desktop/ alongside it (or provide them from the
+  release page).

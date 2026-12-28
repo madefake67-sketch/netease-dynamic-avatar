@@ -1,0 +1,25 @@
+netease-dynamic-avatar
+=======================
+
+Original project
+----------------
+netease-dynamic-avatar
+https://github.com/yuan-dev39/netease-dynamic-avatar
+Copyright (c) 2026 yuan-dev39
+Licensed under the MIT License (see LICENSE).
+
+Fork additions
+--------------
+Android client, Windows desktop client, release packaging, and related
+documentation added in this fork:
+Copyright (c) 2026 LIuZhongHan (GitHub: @madefake67-sketch)
+Licensed under the MIT License (see LICENSE), unless otherwise noted.
+
+This repository is an independent fork. It is not maintained, sponsored, or
+endorsed by yuan-dev39. The Android and Windows clients are not official
+NetEase Cloud Music applications and are not affiliated with or endorsed by
+NetEase. "NetEase" and "NetEase Cloud Music" are trademarks of their
+respective owners.
+
+Third-party components and their licenses are documented in
+THIRD_PARTY_NOTICES.md; the full license texts are in the LICENSES/ directory.

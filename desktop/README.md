@@ -4,6 +4,8 @@
 
 已构建的 Windows 版本见 [dist/Windows/网易云动态头像工具.exe](../dist/Windows/网易云动态头像工具.exe)。GitHub Release：[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。
 
+本仓库是独立 fork，与原仓库作者及网易云音乐官方均无隶属或背书关系；本工具只用于操作自己的账号。版权与第三方许可见 [NOTICE](../NOTICE) 和 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)。
+
 - **不需要安装 Python**（发布版是单个 exe）
 - 登录使用网易云音乐官方网页登录接口，二维码在本机生成
 - 自动裁成 1:1、自动抽帧、自动压到 5 MB 以内

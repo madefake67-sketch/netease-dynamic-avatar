@@ -8,7 +8,7 @@
 
 ## Android / Windows 客户端
 
-本仓库在原始方法之上新增两个可直接使用的客户端。它们沿用 [yuan-dev39/netease-dynamic-avatar](https://github.com/yuan-dev39/netease-dynamic-avatar) 的上传方式，不是网易云音乐官方应用，只用于操作自己的账号。
+本仓库是独立 fork，与原仓库作者不存在隶属、赞助或背书关系。以下客户端沿用 [yuan-dev39/netease-dynamic-avatar](https://github.com/yuan-dev39/netease-dynamic-avatar) 的上传方式，不是网易云音乐官方产品，只用于操作自己的账号；请遵守网易云的服务条款，并自行承担使用风险。
 
 | 平台 | 最新构建 | 下载 | 功能 |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 - 详细说明：[Android](android/README.md) · [Windows 桌面工具](desktop/README.md) · [全部构建产物与校验值](dist/README.md)
 - 已有 GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)、[Windows Desktop 1.0.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/desktop-v1.0.0)。Android 1.4.0 的源码和 APK 已加入 `main`，尚未单独发布 1.4.0 Release。
 - 仓库不包含 Android 签名密钥或密码；APK 使用自签名证书，Windows exe 未签名。
+- 版权与第三方声明：[NOTICE](NOTICE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSES/](LICENSES/)
 
 ---
 
@@ -207,6 +208,9 @@ netease-dynamic-avatar/
 ├── README.md
 ├── install.sh / install.ps1        # 一键安装
 ├── LICENSE
+├── NOTICE                          # 独立 fork 声明与版权归属
+├── THIRD_PARTY_NOTICES.md          # 第三方组件与许可证索引
+├── LICENSES/                       # 第三方许可证全文
 ├── android/                        # Android 客户端源码、Gradle 工程和截图
 ├── desktop/                        # Windows 桌面工具源码
 ├── dist/                           # 构建好的 APK / EXE、校验值与下载说明
@@ -252,4 +256,9 @@ git tag v1.0.1 && git push origin v1.0.1
 
 ## License
 
-MIT
+MIT. 见 [LICENSE](LICENSE)。
+
+- 原技能与上游仓库：Copyright (c) 2026 yuan-dev39，MIT License。
+- 本 fork 的 Android/Windows 客户端及文档改动：Copyright (c) 2026 LIuZhongHan，MIT License。
+- 本仓库是独立 fork，与原仓库作者及网易云音乐官方无隶属或背书关系。
+- 第三方组件的版权与许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，完整许可证文本在 [LICENSES/](LICENSES/)。

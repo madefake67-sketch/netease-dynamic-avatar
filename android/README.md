@@ -2,7 +2,7 @@
 
 这是 [netease-dynamic-avatar](https://github.com/yuan-dev39/netease-dynamic-avatar) 的 Android 实现，沿用同一套“跳过 `/upload/img/op`、直传动画 WebP、原始 docId 设头像”的方法。
 
-它不是网易云音乐官方应用，只用于操作自己的账号；请遵守平台规则，不要上传违规内容。
+本仓库是独立 fork，与原仓库作者及网易云音乐官方均无隶属或背书关系。它不是网易云音乐官方应用，只用于操作自己的账号；请遵守平台规则，不要上传违规内容。
 
 ![首页](docs/preview.png)
 
@@ -24,6 +24,8 @@
 已有 GitHub Release：[Android 1.3.0](https://github.com/madefake67-sketch/netease-dynamic-avatar/releases/tag/android-v1.3.0)；1.4.0 尚未单独发布 Release。
 
 Windows 桌面工具见 [desktop/README.md](../desktop/README.md)。
+
+版权与第三方许可：[NOTICE](../NOTICE) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSES/](../LICENSES/)
 
 ## 环境
 

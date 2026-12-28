@@ -61,3 +61,14 @@ Get-FileHash '.\Windows\网易云动态头像工具.exe' -Algorithm SHA256
 ```
 
 仓库中不包含 Android 签名密钥、`keystore.properties` 或任何密码。Android 源码的签名配置在没有密钥时会生成未签名 release，调试构建不受影响。
+
+## 版权与许可
+
+- 本仓库是独立 fork，与原仓库作者及网易云音乐官方无隶属或背书关系；仅用于操作自己的账号。
+- 原项目信息和版权归属：[NOTICE](../NOTICE)
+- 第三方组件索引：[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
+- Android 第三方声明：[android/THIRD_PARTY_NOTICES.md](../android/THIRD_PARTY_NOTICES.md)
+- Windows 第三方声明：[desktop/THIRD_PARTY_NOTICES.txt](../desktop/THIRD_PARTY_NOTICES.txt)
+- 完整许可证文本：[LICENSES/](../LICENSES/)
+
+分发 APK/EXE 时，请将 `NOTICE`、第三方声明和对应许可证文本随二进制一起提供，或在 Release 页面明确链接它们。
